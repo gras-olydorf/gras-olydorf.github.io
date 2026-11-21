@@ -113,6 +113,20 @@
   .ev .when{font-size:.82rem;font-weight:700;color:var(--berry);margin:2px 0}
   .ev p{font-size:.88rem;color:var(--muted);line-height:1.4}
 
+  .ev{width:100%;text-align:left;background:none;border-left:0;border-right:0;border-bottom:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .ev:hover b{text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
+  .ev:focus-visible{outline:3px solid var(--forest);outline-offset:2px;border-radius:12px}
+  .ev .more{font-size:.78rem;font-weight:700;color:var(--moss);margin-top:4px}
+  .cat .soon{display:inline-block;margin-left:8px;font-size:.7rem;font-weight:700;padding:2px 8px;border-radius:999px;background:#f3eee2;color:#8a6d1a;vertical-align:1px}
+  .cat.out{color:#9aa79c}
+  .poster{display:block;width:100%;border-radius:16px;margin:6px 0 12px;background:var(--sage);box-shadow:0 8px 24px -14px rgba(0,0,0,.4)}
+  .sheet .when{font-weight:700;color:var(--berry);margin-bottom:6px}
+  .facts{margin-top:10px}
+  .facts li{padding-left:0}
+  .btns{display:flex;flex-direction:column;gap:8px;margin-top:16px}
+  .btn{display:block;text-align:center;text-decoration:none;font-weight:700;padding:12px 16px;border-radius:14px;background:var(--sage);color:var(--forest)}
+  .btn.primary{background:var(--forest);color:#fff}
+
   footer{text-align:center;color:var(--muted);font-size:.8rem;padding:20px 0 32px}
 </style>
 </head>
@@ -184,6 +198,8 @@ function openSheet(icon, title, d, hash) {
   $('sheet-ic').textContent = icon;
   $('sheet-title').textContent = title;
   const body = $('sheet-body'); body.replaceChildren();
+  if (d.poster) { const img = el('img', null, 'poster'); img.src = d.poster; img.alt = title + ' poster'; img.loading = 'lazy'; body.append(img); }
+  if (d.when) body.append(el('div', d.when, 'when'));
   if (d.text) body.append(el('p', d.text));
   if (d.chips) {
     const c = el('div', null, 'chips');
@@ -194,7 +210,12 @@ function openSheet(icon, title, d, hash) {
     const r = el('div', null, 'row'); r.append(el('span', it.item), el('span', price(it.price), 'p')); parent.append(r);
   });
   if (d.items) rows(d.items, body);
-  (d.categories || []).forEach(c => { body.append(el('div', c.name, 'cat')); rows(c.items, body); });
+  (d.categories || []).forEach(c => {
+    const h = el('div', c.name, 'cat' + (c.soldOut ? ' out' : ''));
+    if (c.soldOut) h.append(el('span', c.note || 'Out of stock – back soon!', 'soon'));
+    body.append(h);
+    if (!c.soldOut) rows(c.items || [], body);
+  });
   const list = (title, items, cls) => {
     if (!items || !items.length) return;
     const wrap = el('div', null, cls); wrap.append(el('h4', title));
@@ -202,7 +223,15 @@ function openSheet(icon, title, d, hash) {
   };
   list(d.yesTitle || 'Yes, please', d.yes, 'yes');
   list(d.noTitle || 'Please not', d.no, 'no');
+  if (d.details && d.details.length) {
+    const ul = el('ul', null, 'facts'); d.details.forEach(t => ul.append(el('li', t))); body.append(ul);
+  }
   if (d.note) body.append(el('p', d.note, 'note'));
+  if (d.links && d.links.length) {
+    const b = el('div', null, 'btns');
+    d.links.forEach(l => { const a = el('a', l.label, 'btn' + (l.primary ? ' primary' : '')); a.href = l.url; a.target = '_blank'; a.rel = 'noopener'; b.append(a); });
+    body.append(b);
+  }
   if (hash) history.replaceState(null, '', '#' + hash);
   sheet.showModal();
   sheet.querySelector('.sheet').scrollTop = 0;
@@ -276,24 +305,32 @@ function renderEvents(events) {
       return { e, sort: start, weekly: true, badge: DAYS[e.weekday],
                when: `Every ${DAY_NAMES[e.weekday]} · ${e.time || ''}${range}`.replace(' · ·', ' ·') };
     }
-    if (!e.date) return { e, sort: Infinity, badge: 'Soon', when: `Date coming soon${e.time ? ' · ' + e.time : ''}` };
+    if (!e.date) return { e, sort: Infinity, badge: 'Soon', when: e.when || `Date coming soon${e.time ? ' · ' + e.time : ''}` };
     const d = parse(e.date);
-    if (d < today) return null;                    // past one-off events hide themselves
-    return { e, sort: d, badge: fmt(d), when: `${DAY_NAMES[new Date(d).getUTCDay()]}, ${fmt(d)}${e.time ? ' · ' + e.time : ''}` };
+    if ((e.until ? parse(e.until) : d) < today) return null;   // past one-off events hide themselves
+    return { e, sort: d, badge: fmt(d), when: e.when || `${DAY_NAMES[new Date(d).getUTCDay()]}, ${fmt(d)}${e.time ? ' · ' + e.time : ''}` };
   }).filter(Boolean).sort((a, b) => a.sort - b.sort);
 
   if (!list.length) return;
+  const open = x => openSheet(x.e.icon || '📅', x.e.title,
+    { poster: x.e.poster, when: x.when, text: x.e.text, details: x.e.details, links: x.e.links }, x.e.id);
   list.forEach(x => {
-    const row = el('div', null, 'ev' + (x.weekly ? ' weekly' : ''));
+    const row = el('button', null, 'ev' + (x.weekly ? ' weekly' : '')); row.type = 'button';
+    row.onclick = () => open(x);
     const badge = el('div', null, 'badge');
     badge.append(el('span', x.e.icon || '📅', 'ic'), el('small', x.badge));
     const body = el('div');
     body.append(el('b', x.e.title), el('div', x.when, 'when'));
     if (x.e.text) body.append(el('p', x.e.text));
+    if (x.e.poster || x.e.details || x.e.links)
+      body.append(el('div', x.e.links && x.e.links.some(l => l.primary) ? 'Details & sign-up →' : 'Details →', 'more'));
     row.append(badge, body);
     $('event-list').append(row);
   });
   $('events').hidden = false;
+  // Deep link, e.g. gras-olydorf.github.io/#mug
+  const fromHash = () => { const hit = list.find(x => x.e.id && '#' + x.e.id === location.hash); if (hit && !sheet.open) open(hit); };
+  fromHash(); addEventListener('hashchange', fromHash);
 }
 
 fetch('data/kiosk.json', { cache: 'no-cache' })

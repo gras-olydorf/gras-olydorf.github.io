@@ -1,5 +1,5 @@
 {
-  "_help": "Edit the values below in the GitHub web editor, then Commit. Days: 0=Sun 1=Mon ... 6=Sat. Each entry in 'services' is one tile; its 'detail' is what opens when you tap it. Prices are numbers in euro (1.2 = 1,20 €). Never put names or phone numbers here: this repo is public. 'blurb' is the short line on the tile. 'events': repeating events use 'weekday' (0=Sun) plus 'from'/'until'; one-off events use 'date' (YYYY-MM-DD, leave it empty if not fixed yet). Past events hide themselves.",
+  "_help": "Edit the values below in the GitHub web editor, then Commit. Days: 0=Sun 1=Mon ... 6=Sat. Each entry in 'services' is one tile; its 'detail' is what opens when you tap it. Prices are numbers in euro (1.2 = 1,20 €). Never put names or phone numbers here: this repo is public. 'blurb' is the short line on the tile. 'events': repeating events use 'weekday' (0=Sun) plus 'from'/'until'; one-off events use 'date' (YYYY-MM-DD, leave it empty if not fixed yet). Past events hide themselves. Shop categories with \"soldOut\": true show only their name and an out-of-stock note. Events: tap opens a detail sheet with 'poster' (image path), 'details' (bullet lines), 'links' ([{label,url}]). 'until' on a one-off event keeps it listed until that date; 'when' overrides the date line.",
   "kiosk": {
     "openDays": [1, 2, 3, 4, 5],
     "openHour": 20,
@@ -21,31 +21,14 @@
       "id": "shop",
       "icon": "🛒",
       "title": "Kiosk shop",
-      "tag": "from 0,60 €",
+      "tag": "from 1,00 €",
       "detail": {
-        "text": "Pay at the Kiosk during the shift. Stock changes, so not everything is always there.",
+        "text": "Pay at the Kiosk during the shift. Some things are out of stock right now – we are restocking soon.",
         "categories": [
           {
             "name": "🍝 Food",
             "items": [
-              { "item": "Whole-wheat spaghetti", "price": 1.0 },
-              { "item": "Penne", "price": 1.0 },
-              { "item": "Instant noodles", "price": 1.0 },
-              { "item": "Oats", "price": 1.0 },
-              { "item": "Muesli", "price": 1.5 },
-              { "item": "Chocolate muesli", "price": 2.5 },
-              { "item": "Oat milk", "price": 1.0 },
-              { "item": "Pesto", "price": 1.2 }
-            ]
-          },
-          {
-            "name": "🍫 Snacks",
-            "items": [
-              { "item": "Protein bar", "price": 1.0 },
-              { "item": "Chocolate", "price": 1.3 },
-              { "item": "Gummy bears", "price": 1.5 },
-              { "item": "Cookies", "price": 2.0 },
-              { "item": "Chips", "price": 2.0 }
+              { "item": "Whole-wheat spaghetti", "price": 1.0 }
             ]
           },
           {
@@ -62,28 +45,19 @@
           },
           {
             "name": "🧴 Bathroom & household",
-            "items": [
-              { "item": "Toilet paper", "price": 2.7 },
-              { "item": "Toothpaste", "price": 1.0 },
-              { "item": "Toothbrush", "price": 2.0 },
-              { "item": "Soap", "price": 1.0 },
-              { "item": "Shower gel", "price": 0.9 },
-              { "item": "Dish soap", "price": 1.2 },
-              { "item": "Tampons", "price": 2.0 },
-              { "item": "Pads", "price": 1.7 },
-              { "item": "Condoms", "price": 3.0 }
-            ]
+            "items": [],
+            "soldOut": true,
+            "note": "Out of stock – back soon!"
           },
           {
             "name": "🩹 First aid",
-            "items": [
-              { "item": "Plasters", "price": 0.6 },
-              { "item": "Sterile wound dressing", "price": 2.0 }
-            ]
+            "items": [],
+            "soldOut": true,
+            "note": "Out of stock – back soon!"
           }
         ]
       },
-      "blurb": "Pasta, snacks, toilet paper & more."
+      "blurb": "Spaghetti & drinks. More back soon!"
     },
     {
       "id": "borrow",
@@ -181,13 +155,82 @@
     }
   ],
   "events": [
-    { "icon": "🍷", "title": "Glühwein Night", "weekday": 0, "from": "2026-11-15", "until": "2026-12-13", "time": "19–22 h",
-      "text": "Glühwein, punch & vegan crêpes. Card payment only – bring your key & your own mug!" },
-    { "icon": "🌷", "title": "Garden Day", "date": "", "time": "10:00",
-      "text": "Meet at the Kiosk and bring gardening gloves. We make the garden pretty and plant flower bulbs." },
-    { "icon": "🎨", "title": "Mug painting × TA", "date": "2026-12-06", "time": "19:00",
-      "text": "Paint your own mug at Glühwein Night – 15 € incl. a Glühwein." },
-    { "icon": "🎄", "title": "Olydorf Christmas Market", "date": "2026-12-18", "time": "17:00",
-      "text": "Stalls from many committees, mulled wine & hot drinks." }
+    {
+      "id": "gluehwein",
+      "icon": "🍷",
+      "title": "Glühwein Night",
+      "weekday": 0,
+      "from": "2026-11-15",
+      "until": "2026-12-13",
+      "time": "19–22 h",
+      "text": "Glühwein, punch & vegan crêpes. Card only – bring your key & your own mug!",
+      "poster": "assets/events/gluehwein.jpg",
+      "details": [
+        "📍 Yellow Kiosk, Olydorf Marienplatz",
+        "🍷 Glühwein 1,50 € · ☕ Punsch (non-alcoholic) 1,20 €",
+        "🥞 Crêpe 1,50 € · with topping 2,00 €",
+        "💳 Card payment only – no cash",
+        "🗝️ Residents only: bring your key as proof",
+        "☕ Bring your own mug or glass"
+      ],
+      "links": [
+        {
+          "label": "See the post on Instagram",
+          "url": "https://www.instagram.com/p/Df46JVSN7X4/"
+        }
+      ]
+    },
+    {
+      "id": "garden",
+      "icon": "🌷",
+      "title": "Garden Day",
+      "date": "2026-11-22",
+      "time": "10:00",
+      "text": "Tidy up the Olydorf garden together and plant flower bulbs for spring.",
+      "poster": "assets/events/garden-day.jpg",
+      "details": [
+        "Let's tidy up our Olydorf garden and plant flower bulbs – tulips, daffodils & crocuses – so the village blooms in spring!",
+        "📍 Meet at the Yellow Kiosk, Olydorf Marienplatz",
+        "🧤 Bring gardening gloves (if you have) & clothes that can get muddy",
+        "No experience needed – just come by!"
+      ],
+      "links": [
+        {
+          "label": "See the post on Instagram",
+          "url": "https://www.instagram.com/p/Df73arDNS52/"
+        }
+      ]
+    },
+    {
+      "id": "mug",
+      "icon": "🎨",
+      "title": "Glühwein Mug Painting × TA",
+      "date": "2026-11-30",
+      "until": "2026-12-06",
+      "when": "Mon 30 Nov or Tue 1 Dec · 19–21 h",
+      "text": "Paint your own handmade mug at the pottery atelier – 15 € incl. a free Glühwein. Sign-up needed.",
+      "poster": "assets/events/mug-painting.jpg",
+      "details": [
+        "🖌️ Painting at the TA pottery atelier: Mon 30 Nov or Tue 1 Dec, 19:00–21:00 – pick one date",
+        "💶 15 € – you get your own handmade mug from TA",
+        "🎁 Pick-up: Sun 6 Dec, then drink a free Glühwein from your mug at our Glühwein Night",
+        "No experience needed, instructors are there to help"
+      ],
+      "links": [
+        {
+          "label": "Sign up here",
+          "url": "https://forms.gle/spuQnPpzkaqGKYXbA",
+          "primary": true
+        }
+      ]
+    },
+    {
+      "id": "xmas",
+      "icon": "🎄",
+      "title": "Olydorf Christmas Market",
+      "date": "2026-12-18",
+      "time": "17:00",
+      "text": "Stalls from many committees, mulled wine & hot drinks."
+    }
   ]
 }
