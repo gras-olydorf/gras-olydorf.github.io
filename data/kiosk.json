@@ -23,12 +23,29 @@
       "title": "Kiosk shop",
       "tag": "from 1,00 €",
       "detail": {
-        "text": "Pay at the Kiosk during the shift. Some things are out of stock right now – we are restocking soon.",
+        "text": "Pay at the Kiosk during the shift. Stock changes, so some items may be sold out on the day.",
         "categories": [
           {
             "name": "🍝 Food",
             "items": [
-              { "item": "Whole-wheat spaghetti", "price": 1.0 }
+              { "item": "Whole-wheat spaghetti", "price": 1.0 },
+              { "item": "Penne", "price": 1.0 },
+              { "item": "Instant noodles", "price": 1.0 },
+              { "item": "Oats", "price": 1.0 },
+              { "item": "Basic muesli", "price": 1.5 },
+              { "item": "Chocolate muesli", "price": 2.5 },
+              { "item": "Oat milk", "price": 1.0 },
+              { "item": "Pesto", "price": 1.2 }
+            ]
+          },
+          {
+            "name": "🍫 Snacks",
+            "items": [
+              { "item": "Protein bar", "price": 1.0 },
+              { "item": "Chocolate", "price": 1.3 },
+              { "item": "Gummy bears", "price": 1.5 },
+              { "item": "Cookies", "price": 2.0 },
+              { "item": "Chips", "price": 2.0 }
             ]
           },
           {
@@ -45,19 +62,28 @@
           },
           {
             "name": "🧴 Bathroom & household",
-            "items": [],
-            "soldOut": true,
-            "note": "Out of stock – back soon!"
+            "items": [
+              { "item": "Toothpaste", "price": 1.0 },
+              { "item": "Toothbrush", "price": 2.0 },
+              { "item": "Soap", "price": 1.0 },
+              { "item": "Shower gel", "price": 0.9 },
+              { "item": "Toilet paper", "price": 2.7 },
+              { "item": "Dish soap", "price": 1.2 },
+              { "item": "Tampons", "price": 2.0 },
+              { "item": "Pads", "price": 1.7 },
+              { "item": "Condoms", "price": 3.0 }
+            ]
           },
           {
             "name": "🩹 First aid",
-            "items": [],
-            "soldOut": true,
-            "note": "Out of stock – back soon!"
+            "items": [
+              { "item": "Plasters", "price": 0.6 },
+              { "item": "Sterile wound dressing", "price": 2.0 }
+            ]
           }
         ]
       },
-      "blurb": "Spaghetti & drinks. More back soon!"
+      "blurb": "Food, snacks, drinks & toiletries."
     },
     {
       "id": "borrow",
@@ -67,8 +93,8 @@
       "detail": {
         "text": "Borrow it during the shift, bring it back and you get your deposit back.",
         "items": [
-          { "item": "Vacuum cleaner", "price": "1 € + 50 € deposit" },
-          { "item": "Beer bench set", "price": "2 € + deposit" }
+          { "item": "Vacuum cleaner", "price": "1 €/day + 50 € deposit" },
+          { "item": "Beer bench set", "price": "2 € + 50 € deposit" }
         ]
       },
       "blurb": "Vacuum cleaner, bench sets."
@@ -91,14 +117,8 @@
       "detail": {
         "text": "The Bio-Tonne at the Kiosk is open during the shift, 20–21 h.",
         "chips": [
-          {
-            "text": "📄 Paper bags",
-            "ok": true
-          },
-          {
-            "text": "🛍️ Bio plastic bags",
-            "ok": false
-          }
+          { "text": "📄 Paper bags", "ok": true },
+          { "text": "🛍️ Bio plastic bags", "ok": false }
         ],
         "yes": [
           "Food scraps, fruit & veg peels",
