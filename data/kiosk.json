@@ -11,9 +11,13 @@
       "id": "print",
       "icon": "🖨️",
       "title": "Printing",
-      "tag": "Small fee",
+      "tag": "from 0,10 €",
       "detail": {
-        "text": "Need to print a few pages? Come by during the Kiosk shift. We charge a small fee per page to cover toner and paper; ask the shift for the current price."
+        "text": "Need to print a few pages? Come by during the Kiosk shift. Same prices as dm, to cover toner and paper.",
+        "items": [
+          { "item": "Black & white, per page", "price": 0.1 },
+          { "item": "Colour, per page", "price": 0.2 }
+        ]
       },
       "blurb": "Print a few pages at the Kiosk."
     },
