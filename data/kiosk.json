@@ -11,15 +11,15 @@
       "id": "print",
       "icon": "🖨️",
       "title": "Printing",
-      "tag": "from 0,10 €",
+      "tag": "from 0,25 €",
       "detail": {
-        "text": "Need to print a few pages? Come by during the Kiosk shift. Same prices as dm, to cover toner and paper.",
+        "text": "Max. 10 pages per person.",
         "items": [
-          { "item": "Black & white, per page", "price": 0.1 },
-          { "item": "Colour, per page", "price": 0.2 }
+          { "item": "Black & white, per page", "price": 0.25 },
+          { "item": "Colour, per page", "price": 0.5 }
         ]
       },
-      "blurb": "Print a few pages at the Kiosk."
+      "blurb": "A few pages, max. 10."
     },
     {
       "id": "shop",
