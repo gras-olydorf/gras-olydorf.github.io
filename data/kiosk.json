@@ -119,7 +119,7 @@
       "title": "Bio-Tonne",
       "tag": "20–21 h",
       "detail": {
-        "text": "The Bio-Tonne at the Kiosk is open during the shift, 20–21 h.",
+        "text": "The Bio-Tonne at the Kiosk is open during the shift, 20–21 h. Need bags? We give away Bio paper bags for free, just ask the shift.",
         "chips": [
           { "text": "📄 Paper bags", "ok": true },
           { "text": "🛍️ Bio plastic bags", "ok": false }
@@ -136,7 +136,7 @@
         ],
         "note": "Bio plastic bags don't break down in time at the composting plant, so the whole load gets sorted out. Paper bags are fine."
       },
-      "blurb": "Food scraps, paper bags only."
+      "blurb": "Food scraps. Free paper bags here."
     },
     {
       "id": "swap",
