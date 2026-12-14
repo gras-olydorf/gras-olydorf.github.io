@@ -10,12 +10,12 @@
     {
       "id": "print",
       "icon": "🖨️",
-      "title": "Free printing",
-      "tag": "Free",
+      "title": "Printing",
+      "tag": "Small fee",
       "detail": {
-        "text": "Need to print a few pages? Come by during the Kiosk shift and print for free."
+        "text": "Need to print a few pages? Come by during the Kiosk shift. We charge a small fee per page to cover toner and paper; ask the shift for the current price."
       },
-      "blurb": "Print a few pages, on us."
+      "blurb": "Print a few pages at the Kiosk."
     },
     {
       "id": "shop",
